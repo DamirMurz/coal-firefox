@@ -1,0 +1,740 @@
+@property --coal-tab-budget {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 321px;
+}
+
+/* Уголь / userChrome.css
+   Монохромный интерфейс Firefox. Цвета и размеры настраиваются здесь.
+   Для согласованных цветов системных меню выберите встроенную тему «Тёмная». */
+:root {
+  --coal-frame: #080808;
+  --coal-panel: #111111;
+  --coal-field: #0c0c0c;
+  --coal-hover: #212121;
+  --coal-selected: #292929;
+  --coal-border: #343434;
+  --coal-focus: #a0a0a0;
+  --coal-text: #f0f0f0;
+  --coal-muted: #bcbcbc;
+  --coal-radius: 9px;
+}
+
+@media not (forced-colors: active) {
+  :root:not([customizing]) {
+    --lwt-accent-color: var(--coal-frame) !important;
+    --lwt-text-color: var(--coal-text) !important;
+    --toolbar-bgcolor: var(--coal-panel) !important;
+    --toolbar-color: var(--coal-text) !important;
+    --toolbar-field-background-color: var(--coal-field) !important;
+    --toolbar-field-color: var(--coal-text) !important;
+    --toolbar-field-focus-background-color: var(--coal-field) !important;
+    --toolbar-field-focus-color: var(--coal-text) !important;
+    --toolbarbutton-hover-background: var(--coal-hover) !important;
+    --toolbarbutton-active-background: var(--coal-selected) !important;
+    --toolbarbutton-border-radius: var(--coal-radius) !important;
+    --arrowpanel-background: var(--coal-panel) !important;
+    --arrowpanel-color: var(--coal-text) !important;
+    --arrowpanel-border-color: var(--coal-border) !important;
+    --arrowpanel-border-radius: 12px !important;
+    --sidebar-background-color: var(--coal-panel) !important;
+    --sidebar-text-color: var(--coal-text) !important;
+    --tab-border-radius: var(--coal-radius) !important;
+    --tab-selected-bgcolor: var(--coal-selected) !important;
+    --tab-selected-textcolor: var(--coal-text) !important;
+  }
+  :root:not([customizing]) #navigator-toolbox {
+    background-color: var(--coal-frame) !important;
+    background-image: none !important;
+    color: var(--coal-text) !important;
+    border-bottom: 1px solid var(--coal-border) !important;
+  }
+  :root:not([customizing]) :is(#TabsToolbar, #toolbar-menubar) {
+    background-color: var(--coal-frame) !important;
+    color: var(--coal-text) !important;
+  }
+  :root:not([customizing]) :is(#nav-bar, #PersonalToolbar) {
+    background: var(--coal-panel) !important;
+    color: var(--coal-text) !important;
+  }
+  :root:not([customizing]) #nav-bar { padding-inline: 5px !important; }
+  :root:not([customizing]) #nav-bar .toolbarbutton-1:focus-visible {
+    outline: 1px solid var(--coal-focus) !important;
+    outline-offset: -2px;
+  }
+  :root:not([customizing]) :is(#urlbar-background, #searchbar) {
+    background-color: var(--coal-field) !important;
+    border: 1px solid var(--coal-border) !important;
+    border-radius: var(--coal-radius) !important;
+    box-shadow: none !important;
+  }
+  :root:not([customizing]) :is(#urlbar[focused] > #urlbar-background, #searchbar:focus-within) {
+    border-color: var(--coal-focus) !important;
+  }
+  :root:not([customizing]) .tab-background {
+    border-radius: var(--coal-radius) !important;
+    outline: none !important;
+  }
+  :root:not([customizing]) .tabbrowser-tab:not([selected]):not([visuallyselected]):not([multiselected]) {
+    color: var(--coal-muted) !important;
+  }
+  :root:not([customizing]) .tabbrowser-tab:not([selected]):not([visuallyselected]):not([multiselected]):hover .tab-background {
+    background-color: var(--coal-hover) !important;
+  }
+  :root:not([customizing]) .tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+    background: var(--coal-selected) !important;
+    box-shadow: inset 0 0 0 1px #505050 !important;
+  }
+  :root:not([customizing]) .tabbrowser-tab:focus-visible .tab-background {
+    outline: 1px solid var(--coal-focus) !important;
+    outline-offset: -1px;
+  }
+  :root:not([customizing]) :is(#sidebar-main, #sidebar-box, #sidebar-header, #vertical-tabs) {
+    background-color: var(--coal-panel) !important;
+    color: var(--coal-text) !important;
+  }
+  :root:not([customizing]) #sidebar-splitter {
+    border-color: var(--coal-border) !important;
+  }
+  :root:not([customizing]) :is(menupopup, panel) {
+    --panel-background: var(--coal-panel);
+    --panel-color: var(--coal-text);
+    --panel-border-color: var(--coal-border);
+  }
+  :root:not([customizing]) :is(.urlbarView-row[selected], .urlbarView-row:hover) {
+    --urlbarView-highlight-background: var(--coal-selected);
+    --urlbarView-highlight-color: var(--coal-text);
+  }
+}
+
+/* Выдвижная панель закладок.
+   В Firefox включите «Панель закладок → Всегда показывать».
+   Чтобы оставить её открытой постоянно, удалите блок ниже. */
+@media not (forced-colors: active) {
+  :root:not([customizing]):not([inFullscreen]) #PersonalToolbar:not([collapsed="true"]) {
+    max-height: 0 !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    border-block-width: 0 !important;
+    overflow: clip !important;
+    opacity: 0 !important;
+    transition: max-height 170ms ease 90ms, opacity 130ms ease 90ms !important;
+  }
+  :root:not([customizing]):not([inFullscreen]) #navigator-toolbox:has(
+    #nav-bar:hover, #nav-bar:focus-within, #urlbar[focused], #PersonalToolbar:hover, #PersonalToolbar:focus-within
+  ) #PersonalToolbar:not([collapsed="true"]) {
+    max-height: 48px !important;
+    opacity: 1 !important;
+    transition-delay: 0ms !important;
+  }
+  :root:not([customizing]) #PersonalToolbar .bookmark-item {
+    border-radius: 6px !important;
+    padding-inline: 8px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([customizing]):not([inFullscreen]) #PersonalToolbar:not([collapsed="true"]) {
+    transition: none !important;
+  }
+}
+
+/* Уголь 2: адресная строка, результаты поиска и метка перед вкладками. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #urlbar-background,
+  :root:not([customizing]) #searchbar {
+    background: linear-gradient(180deg, #1a1a1a, #111) !important;
+    border-color: #3a3a3a !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 1px 0 #262626 !important;
+  }
+  :root:not([customizing]) #urlbar:not([focused]):hover > #urlbar-background {
+    border-color: #575757 !important;
+  }
+  :root:not([customizing]) #urlbar:is([focused], [open]) > #urlbar-background,
+  :root:not([customizing]) #searchbar:focus-within {
+    background: #171717 !important;
+    border-color: #777 !important;
+    box-shadow: 0 0 0 2px #313131, 0 6px 18px #0008 !important;
+  }
+  :root:not([customizing]) #urlbar-input::selection,
+  :root:not([customizing]) .searchbar-textbox::selection {
+    background: #575757 !important;
+    color: #fff !important;
+  }
+  :root:not([customizing]) #urlbar .urlbarView {
+    --urlbarView-hover-background: #242424 !important;
+    --urlbarView-highlight-background: #303030 !important;
+    --urlbarView-highlight-color: #fff !important;
+    --urlbarView-separator-color: #393939 !important;
+  }
+  :root:not([customizing]) #urlbar .urlbarView-row {
+    border-radius: 10px !important;
+  }
+  :root:not([customizing]) #urlbar .urlbarView-row:hover {
+    background-color: #242424 !important;
+  }
+  :root:not([customizing]) #urlbar .urlbarView-row[selected],
+  :root:not([customizing]) #urlbar .urlbarView-row[aria-selected="true"] {
+    background-color: #303030 !important;
+    color: #fff !important;
+    box-shadow: inset 2px 0 0 #aaa !important;
+  }
+
+
+}
+
+/* Уголь: однорядная компоновка. Вкладки слева, адрес справа.
+   Ряд включается только в широком окне, с горизонтальными вкладками
+   и штатной структурой панели Firefox. Остальное оформление не меняется. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) {
+    display: grid !important;
+    --coal-urlbar-min: clamp(180px, calc(100vw - 600px - var(--coal-extension-budget, 0px)), 450px);
+    --coal-nav-min: calc(var(--coal-urlbar-min) + max(330px, calc(270px + var(--coal-extension-budget, 0px))));
+    --coal-nav-controls: 98px;
+    --coal-tabs-track: min(calc(var(--coal-tab-budget, 321px) + var(--coal-nav-controls)), calc(100vw - var(--coal-nav-min)));
+    grid-template-columns: minmax(0, var(--coal-tabs-track)) minmax(0, 1fr);
+    grid-template-areas:
+      "menu menu"
+      "tabs navigation"
+      "bookmarks bookmarks";
+    background: var(--coal-frame) !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #toolbar-menubar {
+    grid-area: menu;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar {
+    grid-area: navigation;
+    min-width: 0 !important;
+    align-self: stretch;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #TabsToolbar {
+    grid-area: tabs;
+    min-width: 0 !important;
+    align-self: stretch;
+    margin: 0 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #PersonalToolbar {
+    grid-area: bookmarks;
+    min-width: 0 !important;
+  }
+
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(> #TabsToolbar:hover, > #TabsToolbar:focus-within)
+    > #PersonalToolbar:not([collapsed="true"]) {
+    max-height: 48px !important;
+    opacity: 1 !important;
+    transition-delay: 0ms !important;
+  }
+
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #urlbar-container {
+    min-width: var(--coal-urlbar-min, 180px) !important;
+  }
+
+}
+
+
+/* Каждый новый таб расширяет левую часть, пока справа достаточно места. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(2 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 546px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(3 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 771px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(4 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 996px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(5 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 1221px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(6 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 1446px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(7 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 1671px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(8 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 1896px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(9 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 2121px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(10 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 2346px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(11 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 2571px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(12 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 2796px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(13 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 3021px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(14 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 3246px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(15 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 3471px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(16 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 3696px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(17 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 3921px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(18 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 4146px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(19 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 4371px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(20 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 4596px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(21 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 4821px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(22 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 5046px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(23 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 5271px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(24 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 5496px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(25 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 5721px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(26 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 5946px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(27 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 6171px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(28 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 6396px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(29 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 6621px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(30 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 6846px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(31 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 7071px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(32 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 7296px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(33 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 7521px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(34 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 7746px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(35 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 7971px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(36 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 8196px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(37 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 8421px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(38 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 8646px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(39 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 8871px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(40 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 9096px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(41 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 9321px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(42 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 9546px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(43 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 9771px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(44 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 9996px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(45 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 10221px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(46 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 10446px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(47 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 10671px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(48 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 10896px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(49 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 11121px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(50 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 11346px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(51 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 11571px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(52 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 11796px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(53 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 12021px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(54 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 12246px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(55 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 12471px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(56 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 12696px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(57 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 12921px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(58 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 13146px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(59 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 13371px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(60 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 13596px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(61 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 13821px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(62 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 14046px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(63 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 14271px; }
+  #navigator-toolbox:has(#tabbrowser-tabs .tabbrowser-tab:nth-child(64 of .tabbrowser-tab:not([hidden]):not([closing]))) { --coal-tab-budget: 14496px; }
+}
+
+/* Однорядный режим: включаем штатные кнопки самой навигационной
+   панели и не вытаскиваем кнопки вкладок поверх соседней панели. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:is([customtitlebar], [tabsintitlebar]):not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #TabsToolbar > .titlebar-buttonbox-container {
+    display: none !important;
+  }
+  :root:is([customtitlebar], [tabsintitlebar]):not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar > .titlebar-buttonbox-container {
+    display: flex !important;
+    flex: none !important;
+    align-self: stretch !important;
+    -moz-window-dragging: no-drag !important;
+  }
+  :root:is([customtitlebar], [tabsintitlebar]):not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar > .titlebar-buttonbox-container .titlebar-button {
+    -moz-window-dragging: no-drag !important;
+  }
+}
+
+/* Firefox: навигация, затем вкладки, затем адрес. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #TabsToolbar {
+    padding-inline-start: var(--coal-nav-controls) !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #TabsToolbar-customization-target > #alltabs-button {
+    order: -100 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > #urlbar-container {
+    order: -100 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > :is(#back-button, #forward-button, #stop-reload-button, #sidebar-button) {
+    position: absolute !important;
+    inset-inline-start: calc(-1 * var(--coal-tabs-track) + var(--coal-control-x)) !important;
+    inset-block: 0 !important;
+    margin: auto 0 !important;
+    height: 32px !important;
+    width: 32px !important;
+    z-index: 3 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > #back-button { --coal-control-x: 2px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > #forward-button { --coal-control-x: 34px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > #stop-reload-button { --coal-control-x: 66px; }
+}
+
+/* Скрываем только стрелки прокрутки вкладок, не кнопки истории. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #tabbrowser-arrowscrollbox::part(scrollbutton-up),
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #tabbrowser-arrowscrollbox::part(scrollbutton-down) {
+    display: none !important;
+  }
+}
+
+/* Не меняем закрепление дополнений: скрываем только лишние кнопки Firefox. */
+:root:not([customizing]) :is(#history-panelmenu, #history-button, #firefox-view-button, #alltabs-button, #sidebar-button, #sidebar-toggle-button) {
+  display: none !important;
+}
+
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) {
+    transition: --coal-tab-budget 190ms cubic-bezier(.2,.7,.25,1) !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar > #nav-bar-customization-target {
+    flex: 1 1 0% !important;
+    min-inline-size: 0 !important;
+    /* Слева не обрезаем перенесённую навигацию; вниз — подсказки адреса.
+       Справа обрезаем только то, что вылезло за границу своей полосы. */
+    clip-path: inset(-100vh 0 -100vh -100vw);
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar > .titlebar-buttonbox-container {
+    flex: 0 0 auto !important;
+    position: relative;
+    z-index: 5;
+    background-color: var(--coal-frame);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) {
+    transition: none !important;
+  }
+}
+
+/* После удаления кнопок не оставляем их пустые места. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #TabsToolbar > .titlebar-spacer[type="pre-tabs"],
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar > .titlebar-spacer[type="pre-tabs"] {
+    display: none !important;
+  }
+}
+
+/* Закреплённые расширения участвуют в минимальной ширине правой полосы. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(1 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 42px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(2 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 84px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(3 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 126px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(4 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 168px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(5 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 210px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(6 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 252px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(7 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 294px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(8 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 336px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(9 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 378px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(10 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 420px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(11 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 462px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(12 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 504px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(13 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 546px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(14 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 588px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(15 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 630px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container):has(#nav-bar-customization-target > :nth-child(16 of :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]))) { --coal-extension-budget: 672px; }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > #urlbar-container {
+    flex: 1 1 var(--coal-urlbar-min, 180px) !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) #nav-bar-customization-target > :is(.unified-extensions-item, .webextension-browser-action, toolbaritem[id$="-browser-action"], toolbarbutton[id$="-browser-action"]):not([hidden]) {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* Свободное место достаётся адресу, а не гибким разделителям. */
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #nav-bar-customization-target > toolbarspring {
+    display: none !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #urlbar-container {
+    flex: 1 1 var(--coal-urlbar-min, 180px) !important;
+    min-inline-size: var(--coal-urlbar-min, 180px) !important;
+    max-inline-size: none !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #urlbar-container :is(#urlbar, .urlbar-input-container) {
+    max-inline-size: none !important;
+    max-width: none !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #urlbar-container #urlbar:not([open]):not([focused]) {
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    margin-inline: 0 !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"]) #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #nav-bar #urlbar-container #urlbar:not([open]):not([focused]) .urlbar-input-container {
+    flex: 1 1 auto !important;
+    inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Акценты только в поиске; размеры и расположение не меняются. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) :is(#urlbar, #searchbar, #PopupSearchAutoComplete) {
+    --focus-outline-color: #9c9c9c !important;
+    --input-border-color-focus: #858585 !important;
+    --toolbar-field-focus-border-color: #858585 !important;
+    --toolbar-field-highlight: #555 !important;
+    --toolbar-field-highlight-text: #fff !important;
+    --color-accent-primary: #b6b6b6 !important;
+    --color-accent-primary-hover: #ccc !important;
+    --color-accent-primary-active: #999 !important;
+    --color-accent-primary-selected: #777 !important;
+    --urlbarView-highlight-background: #303030 !important;
+    --urlbarView-highlight-color: #fff !important;
+    --urlbarView-hover-background: #242424 !important;
+    --link-color: #bfbfbf !important;
+  }
+  :root:not([customizing]) :is(#urlbar-input, .searchbar-textbox)::selection {
+    background-color: #555 !important;
+    color: #fff !important;
+  }
+  :root:not([customizing]) #urlbar .urlbarView-url {
+    color: #bfbfbf !important;
+  }
+  :root:not([customizing]) #urlbar :is(#identity-box, #urlbar-search-mode-indicator, #searchmode-switcher):focus-visible {
+    outline-color: #a0a0a0 !important;
+  }
+}
+
+/* Мягкие края вкладок и чистый стык с кнопками навигации. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #tabbrowser-tabs .tab-background {
+    border-radius: 999px !important;
+  }
+}
+@media (min-width: 1180px) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container) > #TabsToolbar {
+    border-inline-start: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):has(#tabbrowser-tabs[orient="horizontal"])
+    #navigator-toolbox:has(> #TabsToolbar):has(> #nav-bar > .titlebar-buttonbox-container)
+    #TabsToolbar-customization-target > :is(toolbarspring, toolbarseparator, toolbarspacer) {
+    display: none !important;
+  }
+}
+
+/* Скрываем штатный начальный разделитель самой полосы вкладок Firefox. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #TabsToolbar #tabbrowser-tabs[orient="horizontal"] {
+    border-inline-start: none !important;
+  }
+}
+
+/* Стык сразу после «Обновить», перед первой горизонтальной вкладкой. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #navigator-toolbox #TabsToolbar
+    :is(.toolbar-items, #TabsToolbar-customization-target, #tabbrowser-tabs, #tabbrowser-arrowscrollbox) {
+    border-inline-start: 0 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #TabsToolbar
+    :is(#TabsToolbar-customization-target, #tabbrowser-tabs, #tabbrowser-arrowscrollbox)::before {
+    content: none !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #stop-reload-button {
+    border-inline-end: 0 !important;
+  }
+}
+
+/* Монохромный акцент только в интерфейсе Firefox. */
+@media not (forced-colors: active) {
+  :root {
+    --color-accent-primary: #b7b7b7 !important;
+    --color-accent-primary-hover: #cdcdcd !important;
+    --color-accent-primary-active: #9c9c9c !important;
+    --color-accent-primary-selected: #6b6b6b !important;
+    --focus-outline-color: #b7b7b7 !important;
+    --button-background-color-primary: #4a4a4a !important;
+    --button-background-color-primary-hover: #555 !important;
+    --button-background-color-primary-active: #626262 !important;
+    --button-text-color-primary: #fafafa !important;
+    --button-text-color-primary-hover: #fafafa !important;
+    --button-text-color-primary-active: #fafafa !important;
+    --toolbar-field-highlight: #555 !important;
+    --toolbar-field-highlight-text: #fff !important;
+  }
+
+  ::selection {
+    background-color: #555 !important;
+    color: #fff !important;
+  }
+}
+
+/* Новая вкладка сразу фокусирует адрес. Без цветной заливки Nova. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar {
+    --focus-outline-color: #676767 !important;
+    --input-border-color-focus: #676767 !important;
+    --input-background-color: #101010 !important;
+    --toolbar-field-focus-border-color: #676767 !important;
+    --toolbar-field-focus-background-color: #101010 !important;
+    --urlbar-focus-border-color: #676767 !important;
+    --urlbar-focus-background-color: #101010 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([focused], [open], :focus-within)
+    :is(#urlbar-background, #urlbar-input-container, .urlbar-input-container) {
+    background-color: #101010 !important;
+    background-image: none !important;
+    border-color: #676767 !important;
+    outline-color: #676767 !important;
+    box-shadow: none !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([focused], [open], :focus-within) {
+    outline-color: #676767 !important;
+    box-shadow: none !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar-input {
+    background-color: transparent !important;
+    caret-color: #e0e0e0 !important;
+  }
+}
+
+/* Активный адрес повторяет плашку активной вкладки, список темнее. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([focused], [open], :focus-within) {
+    --toolbar-field-focus-background-color: #171717 !important;
+    --toolbar-field-focus-border-color: #505050 !important;
+    --urlbar-focus-border-color: #505050 !important;
+    --urlbarView-background: #171717 !important;
+    --urlbarView-hover-background: #242424 !important;
+    --urlbarView-highlight-background: #303030 !important;
+    --urlbarView-highlight-color: #f0f0f0 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar[open] {
+    background: #171717 !important;
+    border-color: #383838 !important;
+    outline-color: #383838 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar[open] > #urlbar-background,
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar[open]
+    :is(.urlbarView, .urlbarView-body-outer, .urlbarView-body-inner) {
+    background-color: #171717 !important;
+    background-image: none !important;
+    border-color: #383838 !important;
+    color: #e0e0e0 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([focused], [open], :focus-within)
+    :is(#urlbar-input-container, .urlbar-input-container),
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([focused], :focus-within):not([open])
+    > #urlbar-background {
+    background: var(--coal-selected) !important;
+    border-color: #505050 !important;
+    border-radius: 999px !important;
+    outline-color: #505050 !important;
+    box-shadow: inset 0 0 0 1px #505050 !important;
+  }
+}
+
+/* Внешний фон подсказок в Firefox Nova. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar[open]
+    :is(.urlbar-background, #urlbar-background, .urlbarView, .urlbarView-body-outer, .urlbarView-body-inner) {
+    background-color: #171717 !important;
+    background-image: none !important;
+    border-color: #383838 !important;
+  }
+}
+
+/* Firefox Nova: выпадающий список рисует отдельную часть общего фона. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #urlbar .urlbarView > .urlbarView-background {
+    background-color: #171717 !important;
+    background-image: none !important;
+    border-color: #383838 !important;
+  }
+}
+
+/* Список больше не заходит на нижнее закругление адресного поля. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #urlbar {
+    --urlbar-background-color-focus: #171717 !important;
+  }
+  :root:not([customizing]) #urlbar > .urlbarView:popover-open {
+    --urlbarview-margin-block: 4px !important;
+    margin-block-start: 4px !important;
+  }
+  :root:not([customizing]) #urlbar > .urlbarView:popover-open > .urlbarView-background {
+    inset-block-start: 0 !important;
+    border-start-start-radius: 12px !important;
+    border-start-end-radius: 12px !important;
+    clip-path: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]) #PersonalToolbar:not([collapsed="true"]) {
+    transition: max-height 325ms cubic-bezier(.38,0,.35,1) 150ms,
+                opacity 230ms ease-in-out 150ms !important;
+  }
+  :root:not([customizing]):not([inFullscreen]) #navigator-toolbox:has(
+    #nav-bar:hover, #nav-bar:focus-within, #urlbar[focused],
+    #TabsToolbar:hover, #TabsToolbar:focus-within, #PersonalToolbar:hover, #PersonalToolbar:focus-within
+  ) #PersonalToolbar:not([collapsed="true"]) {
+    transition: max-height 440ms cubic-bezier(.34,0,.24,1),
+                opacity 340ms ease-in-out !important;
+  }
+}
+
+
+/* Разъединяем общую подложку Nova на две самостоятельные плашки. */
+@media not (forced-colors: active) {
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([popover-open], :has(> .urlbarView:popover-open)) {
+    background: transparent !important;
+    border-color: transparent !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
+    --urlbar-input-growth-open-block: 0px !important;
+    --urlbar-input-growth-open-inline: 0px !important;
+    --urlbarview-margin-block: 8px !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([popover-open], :has(> .urlbarView:popover-open))
+    > :is(#urlbar-background, .urlbar-background) {
+    visibility: hidden !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar:is([popover-open], :has(> .urlbarView:popover-open))
+    > :is(#urlbar-input-container, .urlbar-input-container) {
+    background: var(--coal-selected) !important;
+    border-radius: 999px !important;
+    clip-path: none !important;
+    outline: none !important;
+    box-shadow: inset 0 0 0 1px #505050 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar > .urlbarView:popover-open {
+    margin-block-start: 8px !important;
+    border-radius: 14px !important;
+    background: #171717 !important;
+    box-shadow: inset 0 0 0 1px #383838 !important;
+  }
+  :root:not([customizing]) #navigator-toolbox #nav-bar #urlbar > .urlbarView:popover-open
+    > .urlbarView-background {
+    visibility: hidden !important;
+  }
+}
+
+
+
+
+/* coal-bookmarks-overlay: the bookmarks strip must not resize the page */
+@media not (forced-colors: active) {
+  :root:not([customizing]):not([inFullscreen]):not([mini-window]) #navigator-toolbox:has(> #PersonalToolbar:not([collapsed="true"])) {
+    position: relative !important;
+    overflow: visible !important;
+    z-index: max(10, var(--browser-area-z-index-toolbox, 0)) !important;
+  }
+  :root:not([customizing]):not([inFullscreen]):not([mini-window]) #navigator-toolbox > #PersonalToolbar:not([collapsed="true"]) {
+    position: absolute !important;
+    grid-area: auto !important;
+    inset-block: 100% auto !important;
+    inset-inline: 0 !important;
+    inline-size: auto !important;
+    margin-block: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 1 !important;
+  }
+}
+
+
+/* coal-window-controls-edge */
+@media (-moz-platform: windows) and (forced-colors: none) {
+  :root:not([customizing]):not([inFullscreen]) #navigator-toolbox > #nav-bar:has(> .titlebar-buttonbox-container) {
+    padding-inline-end: 0 !important;
+  }
+  :root[customtitlebar]:not([customizing]):not([inFullscreen]):not([sizemode="maximized"]):not([sizemode="fullscreen"])
+    #navigator-toolbox > #nav-bar > .titlebar-buttonbox-container .titlebar-close {
+    border-start-end-radius: var(--window-border-radius, 8px) !important;
+  }
+}
