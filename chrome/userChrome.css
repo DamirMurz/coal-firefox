@@ -128,7 +128,7 @@
     transition-delay: 0ms !important;
   }
   :root:not([customizing]) #PersonalToolbar .bookmark-item {
-    border-radius: 6px !important;
+    border-radius: 999px !important;
     padding-inline: 8px !important;
   }
 }
